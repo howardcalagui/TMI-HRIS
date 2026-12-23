@@ -1,0 +1,22 @@
+# HRIS — static files only (styles, scripts, images). No folder listings; nothing here may run as PHP.
+Options -Indexes
+<FilesMatch "\.(php|php\d|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+
+# Speed: styles, scripts, fonts, images and face models are cached by the browser. Changed files still load at once:
+# the pages add ?v=<file time> to styles and scripts, and the font/image names change only with a new release.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType text/javascript "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType image/png "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+    ExpiresByType application/octet-stream "access plus 30 days"
+</IfModule>
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+</IfModule>

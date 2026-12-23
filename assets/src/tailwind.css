@@ -1,0 +1,64 @@
+/*
+ * Tailwind CSS v4 — CSS-first configuration (no tailwind.config.js) for assets/tailwind.css, the file the pages load.
+ * Preflight (Tailwind's reset) is left out on purpose: admin.css / theme.css style the pages.
+ * Rebuild after adding Tailwind classes to a page (from the project folder):
+ *   npm install          (once)
+ *   npm run build:css    (or: npx @tailwindcss/cli -i assets/src/tailwind.css -o assets/tailwind.css --minify)
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Pages and scripts to scan for class names */
+@source "../../*.php";
+@source "../../includes/*.php";
+@source "../*.js";
+
+/* dark: follows the app's own theme switch (html[data-theme="dark"]), not only the OS setting */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/*
+ * Design tokens. "inline" makes the utilities point at the app's CSS variables (theme.css), so bg-accent, text-ink,
+ * border-line, … change together with the appearance settings (accent color, light / dark) without a rebuild.
+ */
+@theme inline {
+  --font-sans: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-tint: var(--accent-tint);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+  --radius-card: var(--radius-lg);
+  --radius-control: var(--radius-md);
+  --shadow-card: var(--shadow);
+}
+
+/* Small reusable utilities (v4 @utility: they work with variants, e.g. md:glass, hover:lift) */
+@utility glass {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: saturate(170%) blur(14px);
+  -webkit-backdrop-filter: saturate(170%) blur(14px);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+@utility lift {
+  transition: transform .18s ease, box-shadow .18s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--ink) 30%, transparent); }
+}
+@utility cq {
+  container-type: inline-size;
+}
+
+/* The one Preflight rule we need: an element with the hidden attribute stays hidden, even with a display class. */
+@layer base {
+  [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+}

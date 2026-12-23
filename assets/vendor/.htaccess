@@ -1,0 +1,9 @@
+# HRIS — bundled browser libraries. The face-recognition model files (.json, .bin) and WebAssembly (.wasm) must be
+# downloadable by the browser (the main .htaccess blocks .json and .txt elsewhere).
+<FilesMatch "\.(json|bin|wasm)$">
+    Require all granted
+</FilesMatch>
+<IfModule mod_mime.c>
+    AddType application/wasm .wasm
+    AddType application/octet-stream .bin
+</IfModule>

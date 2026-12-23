@@ -1,0 +1,3 @@
+# HRIS — this folder is never served by the web server (code, database files, private data, server tools, documents).
+# Pages read what they need on the server; private files are served only by private_file.php after a permission check.
+Require all denied

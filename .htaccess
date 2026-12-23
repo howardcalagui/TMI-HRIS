@@ -1,0 +1,36 @@
+# HRIS — Apache protections (requires "AllowOverride All" for this folder; XAMPP / Apache 2.4)
+# Rebuilt 2026-12-07. Keep this file when updating.
+
+# No folder listings; the start page
+Options -Indexes
+DirectoryIndex index.php
+
+# Hidden files: encryption keys (.data_key, .face_key), .htaccess, .git, editor files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Never served by the web server: database dumps, logs, documentation, settings, backups, scripts, archives
+<FilesMatch "\.(sql|log|md|txt|ini|cnf|conf|env|lock|json|dist|bak|old|orig|save|swp|tmp|sh|bat|ps1|cmd|zip|tar|gz|tgz|7z|rar|csv|xlsx)$">
+    Require all denied
+</FilesMatch>
+
+# storage/ (registered faces, keys, uploads) is never served — a second lock besides storage/.htaccess, so the folder
+# stays closed even if its own .htaccess were missing. Updates do not touch storage/.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^storage(/|$) - [F]
+</IfModule>
+
+# Errors without server details (the HRIS shows its own messages)
+ServerSignature Off
+
+# Speed: compress text files (pages, styles, scripts, face-model descriptions) — needs mod_deflate (on in XAMPP)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Missing or blocked addresses show the HRIS "page not found" page (installed in /hris-php — change the path if the
+# folder has another name). Blocked files also get it, so nobody learns which protected files exist.
+ErrorDocument 404 /hris-php/404.php
+ErrorDocument 403 /hris-php/404.php

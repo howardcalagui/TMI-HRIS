@@ -1,0 +1,13 @@
+{
+  "name": "hris-php",
+  "private": true,
+  "description": "Build tools for the HRIS front-end assets (the PHP app itself needs no Node.js).",
+  "scripts": {
+    "build:css": "tailwindcss -i assets/src/tailwind.css -o assets/tailwind.css --minify",
+    "watch:css": "tailwindcss -i assets/src/tailwind.css -o assets/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "tailwindcss": "4.3.3"
+  }
+}

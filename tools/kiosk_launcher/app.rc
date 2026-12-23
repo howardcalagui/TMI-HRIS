@@ -1,0 +1,27 @@
+// Icon, manifest (no admin rights, sharp on high-DPI screens) and version details for HRIS-Kiosk.exe
+1 ICON "kiosk.ico"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Tuguegarao Memorial Inc."
+      VALUE "FileDescription", "HRIS Kiosk - opens the attendance kiosk full screen"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductName", "HRIS Kiosk"
+      VALUE "ProductVersion", "1.0.0"
+      VALUE "OriginalFilename", "HRIS-Kiosk.exe"
+      VALUE "LegalCopyright", "Tuguegarao Memorial Inc."
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
